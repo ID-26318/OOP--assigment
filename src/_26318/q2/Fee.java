@@ -11,27 +11,51 @@ public class Fee extends Result {
                String teacherName, String subject, String teacherEmail, String phone,
                String studentName, int rollNumber, String grade, String contactNumber,
                String courseName, String courseCode, int creditHours,
-               String examName, int maxMarks, String examDate,
-               int obtainedMarks, String remarks,
-               double tuitionFee, double examFee)
-            throws SchoolDataException {
-
+               String examName, double maxMarks, String examDate,
+               double obtainedMarks, String remarks, double averageMarks,
+               double tuitionFee, double examFee, double totalFee) {
         super(id, createdDate, updatedDate, schoolName, address, phoneNumber, email,
-                departmentName, departmentCode, teacherName, subject, teacherEmail, phone,
+                departmentName, departmentCode,
+                teacherName, subject, teacherEmail, phone,
                 studentName, rollNumber, grade, contactNumber,
                 courseName, courseCode, creditHours,
                 examName, maxMarks, examDate,
-                obtainedMarks, remarks);
-
-        if (tuitionFee <= 0) throw new SchoolDataException("invalid tuitionFee");
-        if (examFee <= 0) throw new SchoolDataException("invalid examFee");
-
-        this.tuitionFee = tuitionFee;
-        this.examFee = examFee;
-        this.totalFee = tuitionFee + examFee;
+                obtainedMarks, remarks, averageMarks);
+        setTuitionFee(tuitionFee);
+        setExamFee(examFee);
+        setTotalFee(totalFee);
     }
 
-    public double getTuitionFee() { return tuitionFee; }
-    public double getExamFee() { return examFee; }
-    public double getTotalFee() { return totalFee; }
+    public double getTuitionFee() {
+        return tuitionFee;
+    }
+
+    public void setTuitionFee(double tuitionFee) {
+        if (tuitionFee <= 0) {
+            throw new SchoolDataException("Tuition fee must be greater than 0");
+        }
+        this.tuitionFee = tuitionFee;
+    }
+
+    public double getExamFee() {
+        return examFee;
+    }
+
+    public void setExamFee(double examFee) {
+        if (examFee <= 0) {
+            throw new SchoolDataException("Exam fee must be greater than 0");
+        }
+        this.examFee = examFee;
+    }
+
+    public double getTotalFee() {
+        return totalFee;
+    }
+
+    public void setTotalFee(double totalFee) {
+        if (totalFee <= 0) {
+            throw new SchoolDataException("Total fee must be greater than 0");
+        }
+        this.totalFee = totalFee;
+    }
 }

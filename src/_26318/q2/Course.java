@@ -10,22 +10,46 @@ public class Course extends Student {
                   String departmentName, String departmentCode,
                   String teacherName, String subject, String teacherEmail, String phone,
                   String studentName, int rollNumber, String grade, String contactNumber,
-                  String courseName, String courseCode, int creditHours)
-            throws SchoolDataException {
+                  String courseName, String courseCode, int creditHours) {
         super(id, createdDate, updatedDate, schoolName, address, phoneNumber, email,
-                departmentName, departmentCode, teacherName, subject, teacherEmail, phone,
+                departmentName, departmentCode,
+                teacherName, subject, teacherEmail, phone,
                 studentName, rollNumber, grade, contactNumber);
-
-        if (courseName == null || courseName.trim().isEmpty()) throw new SchoolDataException("invalid courseName");
-        if (courseCode == null || courseCode.trim().length() < 3) throw new SchoolDataException("invalid courseCode");
-        if (creditHours <= 0) throw new SchoolDataException("invalid creditHours");
-
-        this.courseName = courseName;
-        this.courseCode = courseCode;
-        this.creditHours = creditHours;
+        setCourseName(courseName);
+        setCourseCode(courseCode);
+        setCreditHours(creditHours);
     }
 
-    public String getCourseName() { return courseName; }
-    public String getCourseCode() { return courseCode; }
-    public int getCreditHours() { return creditHours; }
+    public String getCourseName() {
+        return courseName;
+    }
+
+    public void setCourseName(String courseName) {
+        if (courseName == null || courseName.trim().isEmpty()) {
+            throw new SchoolDataException("Course name cannot be empty");
+        }
+        this.courseName = courseName;
+    }
+
+    public String getCourseCode() {
+        return courseCode;
+    }
+
+    public void setCourseCode(String courseCode) {
+        if (courseCode == null || courseCode.trim().isEmpty()) {
+            throw new SchoolDataException("Course code cannot be empty");
+        }
+        this.courseCode = courseCode;
+    }
+
+    public int getCreditHours() {
+        return creditHours;
+    }
+
+    public void setCreditHours(int creditHours) {
+        if (creditHours <= 0) {
+            throw new SchoolDataException("Credit hours must be greater than 0");
+        }
+        this.creditHours = creditHours;
+    }
 }

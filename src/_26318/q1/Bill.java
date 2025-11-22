@@ -8,30 +8,54 @@ public class Bill extends Treatment {
     public Bill(int id, String createdDate, String updatedDate,
                 String hospitalName, String address, String phoneNumber, String email,
                 String departmentName, String departmentCode,
-                String doctorName, String specialization, String doctorEmail, String doctorPhone,
+                String doctorName, String specialization, String doctorEmail, String phone,
                 String nurseName, String shift, int yearsOfExperience,
                 String patientName, int age, String gender, String contactNumber,
                 String admissionDate, String roomNumber, double roomCharges,
                 String diagnosis, String treatmentGiven, double treatmentCost,
-                double doctorFee, double medicineCost) throws HospitalDataException {
+                double doctorFee, double medicineCost, double totalBill) {
         super(id, createdDate, updatedDate, hospitalName, address, phoneNumber, email,
-                departmentName, departmentCode, doctorName, specialization, doctorEmail, doctorPhone,
-                nurseName, shift, yearsOfExperience, patientName, age, gender, contactNumber,
-                admissionDate, roomNumber, roomCharges, diagnosis, treatmentGiven, treatmentCost);
-        if (doctorFee < 0) throw new HospitalDataException("doctorFee must be >= 0");
-        if (medicineCost < 0) throw new HospitalDataException("medicineCost must be >= 0");
-        this.doctorFee = doctorFee;
-        this.medicineCost = medicineCost;
-        this.totalBill = generateBill();
+                departmentName, departmentCode,
+                doctorName, specialization, doctorEmail, phone,
+                nurseName, shift, yearsOfExperience,
+                patientName, age, gender, contactNumber,
+                admissionDate, roomNumber, roomCharges,
+                diagnosis, treatmentGiven, treatmentCost);
+        setDoctorFee(doctorFee);
+        setMedicineCost(medicineCost);
+        setTotalBill(totalBill);
     }
 
-    public double getDoctorFee() { return doctorFee; }
-    public double getMedicineCost() { return medicineCost; }
-    public double getTotalBill() { return totalBill; }
+    public double getDoctorFee() {
+        return doctorFee;
+    }
 
-    public double generateBill() {
-        double total = getRoomCharges() + getTreatmentCost() + doctorFee + medicineCost;
-        this.totalBill = total;
-        return total;
+    public void setDoctorFee(double doctorFee) {
+        if (doctorFee <= 0) {
+            throw new HospitalDataException("Doctor fee must be greater than 0");
+        }
+        this.doctorFee = doctorFee;
+    }
+
+    public double getMedicineCost() {
+        return medicineCost;
+    }
+
+    public void setMedicineCost(double medicineCost) {
+        if (medicineCost <= 0) {
+            throw new HospitalDataException("Medicine cost must be greater than 0");
+        }
+        this.medicineCost = medicineCost;
+    }
+
+    public double getTotalBill() {
+        return totalBill;
+    }
+
+    public void setTotalBill(double totalBill) {
+        if (totalBill <= 0) {
+            throw new HospitalDataException("Total bill must be greater than 0");
+        }
+        this.totalBill = totalBill;
     }
 }

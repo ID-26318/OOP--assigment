@@ -2,26 +2,52 @@ package _26318.q1;
 
 public class Nurse extends Doctor {
     private String nurseName;
-    private String shift; // Day or Night
+    private String shift;
     private int yearsOfExperience;
 
     public Nurse(int id, String createdDate, String updatedDate,
                  String hospitalName, String address, String phoneNumber, String email,
                  String departmentName, String departmentCode,
-                 String doctorName, String specialization, String doctorEmail, String doctorPhone,
-                 String nurseName, String shift, int yearsOfExperience) throws HospitalDataException {
+                 String doctorName, String specialization, String doctorEmail, String phone,
+                 String nurseName, String shift, int yearsOfExperience) {
         super(id, createdDate, updatedDate, hospitalName, address, phoneNumber, email,
-                departmentName, departmentCode, doctorName, specialization, doctorEmail, doctorPhone);
-        if (nurseName == null || nurseName.trim().isEmpty()) throw new HospitalDataException("nurseName cannot be empty");
-        if (shift == null || !(shift.equalsIgnoreCase("Day") || shift.equalsIgnoreCase("Night")))
-            throw new HospitalDataException("shift must be 'Day' or 'Night'");
-        if (yearsOfExperience < 0) throw new HospitalDataException("yearsOfExperience must be >= 0");
-        this.nurseName = nurseName;
-        this.shift = shift;
-        this.yearsOfExperience = yearsOfExperience;
+                departmentName, departmentCode,
+                doctorName, specialization, doctorEmail, phone);
+        setNurseName(nurseName);
+        setShift(shift);
+        setYearsOfExperience(yearsOfExperience);
     }
 
-    public String getNurseName() { return nurseName; }
-    public String getShift() { return shift; }
-    public int getYearsOfExperience() { return yearsOfExperience; }
+    public String getNurseName() {
+        return nurseName;
+    }
+
+    public void setNurseName(String nurseName) {
+        if (nurseName == null || nurseName.trim().isEmpty()) {
+            throw new HospitalDataException("Nurse name cannot be empty");
+        }
+        this.nurseName = nurseName;
+    }
+
+    public String getShift() {
+        return shift;
+    }
+
+    public void setShift(String shift) {
+        if (!"Day".equals(shift) && !"Night".equals(shift)) {
+            throw new HospitalDataException("Shift must be Day or Night");
+        }
+        this.shift = shift;
+    }
+
+    public int getYearsOfExperience() {
+        return yearsOfExperience;
+    }
+
+    public void setYearsOfExperience(int yearsOfExperience) {
+        if (yearsOfExperience < 0) {
+            throw new HospitalDataException("Years of experience must be >= 0");
+        }
+        this.yearsOfExperience = yearsOfExperience;
+    }
 }

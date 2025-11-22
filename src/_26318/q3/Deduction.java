@@ -1,29 +1,46 @@
 package _26318.q3;
 
 public class Deduction extends Allowance {
-    private double deductionAmount;
+    private double taxDeduction;
+    private double loanDeduction;
 
-    public Deduction(String companyId, String companyName, String companyPhone,
-                     String companyEmail, String departmentCode, String departmentName,
-                     String managerName,
-                     int employeeId, String employeeName, String contactNumber,
-                     int totalDays, int presentDays,
-                     double allowanceAmount, double deductionAmount) {
-        super(companyId, companyName, companyPhone, companyEmail,
-                departmentCode, departmentName, managerName,
-                employeeId, employeeName, contactNumber,
-                totalDays, presentDays, allowanceAmount);
-        setDeductionAmount(deductionAmount);
+    public Deduction(int id, String createdDate, String updatedDate,
+                     String companyName, String address, String phoneNumber, String email,
+                     String departmentName, String departmentCode,
+                     String managerName, String managerEmail, String phone,
+                     String employeeName, int employeeId, String designation, String contactNumber,
+                     int totalDays, int presentDays, int leaveDays,
+                     double housingAllowance, double transportAllowance,
+                     double taxDeduction, double loanDeduction) {
+        super(id, createdDate, updatedDate, companyName, address, phoneNumber, email,
+                departmentName, departmentCode,
+                managerName, managerEmail, phone,
+                employeeName, employeeId, designation, contactNumber,
+                totalDays, presentDays, leaveDays,
+                housingAllowance, transportAllowance);
+        setTaxDeduction(taxDeduction);
+        setLoanDeduction(loanDeduction);
     }
 
-    public double getDeductionAmount() {
-        return deductionAmount;
+    public double getTaxDeduction() {
+        return taxDeduction;
     }
 
-    public void setDeductionAmount(double deductionAmount) {
-        if (deductionAmount < 0) {
-            throw new PayrollDataException("Deduction cannot be negative");
+    public void setTaxDeduction(double taxDeduction) {
+        if (taxDeduction < 0) {
+            throw new PayrollDataException("Tax deduction must be >= 0");
         }
-        this.deductionAmount = deductionAmount;
+        this.taxDeduction = taxDeduction;
+    }
+
+    public double getLoanDeduction() {
+        return loanDeduction;
+    }
+
+    public void setLoanDeduction(double loanDeduction) {
+        if (loanDeduction < 0) {
+            throw new PayrollDataException("Loan deduction must be >= 0");
+        }
+        this.loanDeduction = loanDeduction;
     }
 }

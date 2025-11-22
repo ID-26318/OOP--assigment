@@ -1,36 +1,49 @@
 package _26318.q3;
 
 public class Company extends Entity {
-    private String name;
+    private String companyName;
+    private String address;
     private String phoneNumber;
     private String email;
 
-    public Company(String id, String name, String phoneNumber, String email) {
-        super(id);
-        setName(name);
+    public Company(int id, String createdDate, String updatedDate,
+                   String companyName, String address, String phoneNumber, String email) {
+        super(id, createdDate, updatedDate);
+        setCompanyName(companyName);
+        setAddress(address);
         setPhoneNumber(phoneNumber);
         setEmail(email);
     }
 
-    public String getName() {
-        return name;
+    public String getCompanyName() {
+        return companyName;
     }
 
-    public void setName(String name) {
-        if (name == null || name.trim().isEmpty()) {
+    public void setCompanyName(String companyName) {
+        if (companyName == null || companyName.trim().isEmpty()) {
             throw new PayrollDataException("Company name cannot be empty");
         }
-        this.name = name;
+        this.companyName = companyName;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        if (address == null || address.trim().isEmpty()) {
+            throw new PayrollDataException("Address cannot be empty");
+        }
+        this.address = address;
     }
 
     public String getPhoneNumber() {
         return phoneNumber;
     }
 
-    // phone must be exactly 10 digits
     public void setPhoneNumber(String phoneNumber) {
         if (phoneNumber == null || !phoneNumber.matches("\\d{10}")) {
-            throw new PayrollDataException("Company phone number must be exactly 10 digits");
+            throw new PayrollDataException("Phone number must be 10 digits");
         }
         this.phoneNumber = phoneNumber;
     }
@@ -39,10 +52,9 @@ public class Company extends Entity {
         return email;
     }
 
-    // simple email validation
     public void setEmail(String email) {
         if (email == null || !email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
-            throw new PayrollDataException("Invalid company email address");
+            throw new PayrollDataException("Invalid email format");
         }
         this.email = email;
     }

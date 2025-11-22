@@ -1,26 +1,15 @@
 package _26318.q3;
 
 public class Department extends Company {
-    private String departmentCode;
     private String departmentName;
+    private String departmentCode;
 
-    public Department(String companyId, String companyName, String companyPhone,
-                      String companyEmail, String departmentCode, String departmentName) {
-        super(companyId, companyName, companyPhone, companyEmail);
-        setDepartmentCode(departmentCode);
+    public Department(int id, String createdDate, String updatedDate,
+                      String companyName, String address, String phoneNumber, String email,
+                      String departmentName, String departmentCode) {
+        super(id, createdDate, updatedDate, companyName, address, phoneNumber, email);
         setDepartmentName(departmentName);
-    }
-
-    public String getDepartmentCode() {
-        return departmentCode;
-    }
-
-
-    public void setDepartmentCode(String departmentCode) {
-        if (departmentCode == null || !departmentCode.matches("[a-zA-Z0-9]{3,}")) {
-            throw new PayrollDataException("Department code must be alphanumeric and at least 3 characters");
-        }
-        this.departmentCode = departmentCode;
+        setDepartmentCode(departmentCode);
     }
 
     public String getDepartmentName() {
@@ -32,5 +21,17 @@ public class Department extends Company {
             throw new PayrollDataException("Department name cannot be empty");
         }
         this.departmentName = departmentName;
+    }
+
+    public String getDepartmentCode() {
+        return departmentCode;
+    }
+
+    public void setDepartmentCode(String departmentCode) {
+        if (departmentCode == null || departmentCode.trim().length() < 3 ||
+                !departmentCode.matches("^[a-zA-Z0-9]+$")) {
+            throw new PayrollDataException("Department code must be alphanumeric and at least 3 characters");
+        }
+        this.departmentCode = departmentCode;
     }
 }
